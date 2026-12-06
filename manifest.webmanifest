@@ -1,0 +1,44 @@
+{
+ "id": "./",
+ "name": "MasterQA — CA Foundation Paper 3",
+ "short_name": "MasterQA",
+ "description": "CA Foundation Quantitative Aptitude practice: ICAI-style CBT tests, past papers, chapter practice and PW class questions.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait-primary",
+ "background_color": "#F2F2F7",
+ "theme_color": "#F2F2F7",
+ "lang": "en-IN",
+ "dir": "ltr",
+ "categories": [
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Start RTP test",
+   "short_name": "RTP test",
+   "url": "./"
+  }
+ ]
+}
