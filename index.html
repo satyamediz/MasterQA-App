@@ -926,6 +926,32 @@ details.topicbox[open] summary{border-bottom-width:.5px}
 }
 @media (max-width:600px){.cbt-top .sp{display:none}}
 
+/* ===== v17: question photos (PDF crops) + credit footer ===== */
+.qimg-t{margin:var(--s2) 0 0}
+.qimg-t .btn{padding-inline:12px 14px}
+figure.qimg{margin:var(--s3) 0;border:.5px solid var(--line);border-radius:var(--r-md);background:#fff;overflow:hidden}
+figure.qimg figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 12px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:var(--surface-2);border-bottom:.5px solid var(--line)}
+figure.qimg figcaption .qimg-h{font-weight:500;letter-spacing:.02em;text-transform:none}
+figure.qimg .lnk{all:unset;cursor:pointer;color:var(--brand-text);font-weight:600}
+figure.qimg img{display:block;width:100%;height:auto;background:#fff;cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.86);display:flex;flex-direction:column;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));color:#fff;font-size:13px}
+.lb-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));text-align:center}
+.lb-sc img{width:min(100%,1100px);height:auto;background:#fff;border-radius:10px;cursor:zoom-in;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.lb-sc img.z{width:230%;max-width:none;cursor:zoom-out}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) figure.qimg{background:var(--surface)}:root:not([data-theme="light"]) figure.qimg img{background:transparent;filter:invert(1);mix-blend-mode:screen}}
+:root[data-theme="dark"] figure.qimg{background:var(--surface)}
+:root[data-theme="dark"] figure.qimg img{background:transparent;filter:invert(1);mix-blend-mode:screen}
+.foot{border-top:0;padding-block:var(--s6) calc(var(--s6) + var(--tab-h) + env(safe-area-inset-bottom,0px));margin-top:var(--s4)}
+@media (min-width:1025px){.foot{padding-block:var(--s7) var(--s8)}}
+.credit{display:flex;align-items:center;justify-content:center;gap:16px}
+.cr-l,.cr-r{display:block;height:1px;width:clamp(36px,16vw,84px)}
+.cr-l{background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink-3) 45%,transparent))}
+.cr-r{background:linear-gradient(90deg,color-mix(in srgb,var(--ink-3) 45%,transparent),transparent)}
+.cr-t{font-size:11px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap}
+.cr-t b{margin-left:.35em;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:none;background:linear-gradient(100deg,#0A84FF 0%,#5E5CE6 55%,#BF5AF2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+@media (max-width:600px){.cr-t{letter-spacing:.2em}.cr-t b{font-size:14px}}
+
 </style>
 <div id="app"></div>
 <div id="modal-root"></div>
@@ -1137,7 +1163,7 @@ function lastWrong(id){ var s = prog.st[id]; return !!s && (s[0] + s[1]) > 0 && 
 
 /* ---------- state ---------- */
 var S = {
-  view: 'home', test: null, res: null, stab: 'pyq', chap: null, pwl: null, pwt: 'q', ptab: 'blue', ltab: 'pyq',
+  io: {}, view: 'home', test: null, res: null, stab: 'pyq', chap: null, pwl: null, pwt: 'q', ptab: 'blue', ltab: 'pyq',
   mock: { unit: 'all', src: 'all', n: 30, neg: true, timed: true },
   pr: { unit: 'all', src: 'all', topic: 'all', status: 'all', n: 20, shuffle: true },
   bank: { unit: 'all', set: 'all', topic: 'all', status: 'all', ver: 'all', q: '', lim: 40 },
@@ -1252,6 +1278,29 @@ function setTest(name, instant){
 }
 
 /* ---------- html builders ---------- */
+function imgHTML(q){
+  if (!q.img) return '';
+  var alt = 'Original question' + (q.n ? ' ' + q.n : '') + ' from the PDF (photo)';
+  var im = '<img src="' + esc(q.img) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" data-act="zoomimg" data-src="' + esc(q.img) + '" data-alt="' + esc(alt) + '">';
+  var open = q.imgopen || (S.io && S.io[q.id]);
+  if (!open) return '<div class="qimg-t"><button class="btn sm ghost" data-act="imgtog" data-id="' + esc(q.id) + '">' + ic('doc', 'sm') + ' PDF se original question dekho</button></div>';
+  return '<figure class="qimg"><figcaption><span>PDF se original question' + (q.imgopen ? '' : '') + '</span><span class="qimg-h">tap = bada' + (q.imgopen ? '' : ' · <button class="lnk" data-act="imgtog" data-id="' + esc(q.id) + '">hide</button>') + '</span></figcaption>' + im + '</figure>';
+}
+function closeLightbox(){ var d = document.getElementById('lb'); if (d){ d.parentNode.removeChild(d); document.removeEventListener('keydown', lbKey); } }
+function lbKey(e){ if (e.key === 'Escape') closeLightbox(); }
+function openLightbox(src, alt){
+  closeLightbox();
+  var d = document.createElement('div'); d.className = 'lb'; d.id = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', 'Original question photo');
+  d.innerHTML = '<div class="lb-bar"><span>Original question &middot; image par tap = zoom</span><button class="btn sm" data-lb="close">Close</button></div><div class="lb-sc" data-lb="close"><img src="' + esc(src) + '" alt="' + esc(alt || '') + '"></div>';
+  d.addEventListener('click', function(e){
+    var t = e.target;
+    if (t.tagName === 'IMG'){ t.classList.toggle('z'); return; }
+    if (t === d || (t.getAttribute && t.getAttribute('data-lb') === 'close')) closeLightbox();
+  });
+  document.body.appendChild(d);
+  document.addEventListener('keydown', lbKey);
+  var b = d.querySelector('button'); if (b) b.focus();
+}
 function tblHTML(tb){
   if (!tb) return '';
   var h = '<div class="tblw"><table><thead><tr>' + tb.head.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
@@ -1432,6 +1481,7 @@ var ICON = {
   star: '<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8Z"/>',
   sliders: '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
   pw: '<rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m10.6 8.4 3.8 2.35-3.8 2.35Z"/>',
+  doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
 };
 function ic(n, c){ return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICON[n] || '') + '</svg>'; }
@@ -1518,7 +1568,7 @@ function sheetHTML(){
   }).join('') + '</div></div>';
 }
 function footer(){
-  return '<footer class="wrap foot">MasterQA is an unofficial self-practice platform. Questions are transcribed from ICAI past papers, RTPs and Study Material; extra questions are original, ICAI-pattern. Always cross-check with ICAI&rsquo;s own publications.<br><b>MasterQA</b> · Design by $atyam</footer>';
+  return '<footer class="wrap foot" aria-label="Credit"><div class="credit"><i class="cr-l" aria-hidden="true"></i><span class="cr-t">Design by <b>$atyam</b></span><i class="cr-r" aria-hidden="true"></i></div></footer>';
 }
 
 function viewHome(){
@@ -1777,7 +1827,7 @@ function viewTest(){
     '<div class="timer">' + (t.end ? 'Time Left' : 'Time') + ' <span id="timer" role="timer">' + (t.end ? fmtTime(Math.max(0, (t.end - Date.now()) / 1000)) : fmtTime((Date.now() - t.start) / 1000)) + '</span></div></div>' +
     '<div class="cbt-body"><section class="qpane" aria-label="Question"><div class="qhead"><b>Question ' + (t.cur + 1) + ' of ' + N + '</b><span class="tag grey">Marks ' + negTxt(q, t.neg) + '</span>' + qTags(q) + '<span class="sp"></span>' +
     '<button class="btn ghost" data-act="bm" data-id="' + id + '" aria-pressed="' + (prog.bm[id] ? 'true' : 'false') + '">' + (prog.bm[id] ? '★ Bookmarked' : '☆ Bookmark') + '</button></div>' +
-    '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + optsHTML(q, sel, reveal, true) + (reveal ? explainHTML(q) : '') + '</section>' +
+    '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + imgHTML(q) + optsHTML(q, sel, reveal, true) + (reveal ? explainHTML(q) : '') + '</section>' +
     (S.pal ? '<button class="pal-bg" data-act="pal-x" aria-label="Close palette"></button>' : '') +
     '<aside class="palette' + (S.pal ? ' open' : '') + '" aria-label="Question palette"' + (S.pal ? ' role="dialog" aria-modal="true"' : '') + '><div class="pal-head"><h3>Question Palette</h3><button class="iconbtn pal-x" data-act="pal-x" aria-label="Close palette">&#10005;</button></div><div class="legend">' + legend + '</div><div class="pgrid">' + pal + '</div><button class="btn danger only-m" data-act="submit" style="width:100%;margin-top:14px">' + (t.instant ? 'Finish Practice' : 'Submit Test') + '</button></aside></div>';
   var palBtn = '<button class="btn a-pal only-m" data-act="pal" aria-haspopup="dialog">Palette' + (t.instant ? '' : ' ' + (cnt.an + cnt.am) + '/' + N) + '</button>';
@@ -1815,7 +1865,7 @@ function viewResult(){
     var q = getQ(p.id), a = t.ans[p.id];
     var badge = p.st === 'ok' ? '<span class="tag ok">Correct +' + q.marks + '</span>' : p.st === 'bad' ? '<span class="tag bad">Wrong ' + (t.neg ? '−' + fm(q.marks / 4) : '0') + '</span>' : '<span class="tag gold">Not attempted</span>';
     h += '<article class="card rv ' + p.st + '"><div class="qmeta"><b>Q' + (i + 1) + '</b>' + badge + qTags(q) + '<span class="sp"></span><button class="btn ghost" data-act="bm" data-id="' + p.id + '" aria-pressed="' + (prog.bm[p.id] ? 'true' : 'false') + '">' + (prog.bm[p.id] ? '★' : '☆') + ' Bookmark</button></div>' +
-      '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + optsHTML(q, a, true, false) + explainHTML(q) + '<p class="hint" style="margin-top:8px">' + esc(q.ref) + '</p></article>';
+      '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + imgHTML(q) + optsHTML(q, a, true, false) + explainHTML(q) + '<p class="hint" style="margin-top:8px">' + esc(q.ref) + '</p></article>';
   });
   if (!shown) h += '<p class="muted">Is filter mein koi question nahi.</p>';
   return h + '</div>';
@@ -1828,7 +1878,7 @@ function bankListHTML(){
   items.slice(0, lim).forEach(function(q){
     var s = stat(q.id);
     h += '<article class="card"><div class="qmeta"><b>' + esc(q.id) + '</b>' + qTags(q) + '<span class="tag grey">' + q.marks + ' mark' + (q.marks > 1 ? 's' : '') + '</span>' + ((s[0] + s[1]) ? '<span class="tag ' + (lastWrong(q.id) ? 'bad' : 'ok') + '">' + (lastWrong(q.id) ? 'last: wrong' : 'last: right') + '</span>' : '') + '<span class="sp"></span><button class="btn ghost" data-act="bm" data-id="' + q.id + '" aria-pressed="' + (prog.bm[q.id] ? 'true' : 'false') + '">' + (prog.bm[q.id] ? '★' : '☆') + '</button></div>' +
-      '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + optsHTML(q, undefined, false, false) +
+      '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + imgHTML(q) + optsHTML(q, undefined, false, false) +
       '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;color:var(--brand-text)">Show answer &amp; explanation</summary>' + explainHTML(q) + '<p class="hint" style="margin-top:6px">' + esc(q.ref) + '</p></details></article>';
   });
   h += '</div>';
@@ -1900,7 +1950,7 @@ function viewPWLec(l){
   qs.forEach(function(q){
     var s = stat(q.id);
     h += '<article class="card"><div class="qmeta"><b>Q' + q.n + '</b>' + qTags(q) + ((s[0] + s[1]) ? '<span class="tag ' + (lastWrong(q.id) ? 'bad' : 'ok') + '">' + (lastWrong(q.id) ? 'last: wrong' : 'last: right') + '</span>' : '') + '<span class="sp"></span><button class="btn ghost" data-act="bm" data-id="' + q.id + '" aria-pressed="' + (prog.bm[q.id] ? 'true' : 'false') + '">' + (prog.bm[q.id] ? '★' : '☆') + '</button></div>' +
-      '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + optsHTML(q, undefined, false, false) +
+      '<div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + imgHTML(q) + optsHTML(q, undefined, false, false) +
       '<details style="margin-top:10px"><summary style="cursor:pointer;font-weight:600;color:var(--brand-text)">Answer &amp; sir ka solution</summary>' + explainHTML(q) + '<p class="hint" style="margin-top:6px">' + esc(q.ref) + '</p></details></article>';
   });
   return h + '</div>';
@@ -1931,7 +1981,7 @@ function viewNotes(){
     var al = Q.filter(function(q){ return q.void || q.note || (hasIcai(q) && q.key !== q.icai); });
     h += '<section class="card note"><h3>ICAI key alerts &amp; flagged questions</h3><p>Neeche ' + al.length + ' questions hain jahan ICAI ki printed key solve karne / chapter ke text se match nahi karti, ICAI ne &ldquo;no correct option&rdquo; diya, ya question mein misprint / debatable point hai. Exam mein dhyan se padho; agar sir/coaching alag key batayein to unki baat final maano.</p></section>';
     al.forEach(function(q){
-      h += '<article class="card"><div class="qmeta"><b>' + esc(q.id) + '</b>' + qTags(q) + '<span class="tag ' + (hasIcai(q) && q.key !== q.icai ? 'bad' : 'gold') + '">' + (q.void ? (q.src === 'mtp' ? 'Question adhura (void)' : 'No correct option (ICAI)') : hasIcai(q) ? (q.src === 'mtp' ? 'MTP key (' : 'ICAI key (') + 'abcd'[q.icai] + ')' + (q.key !== q.icai ? ' → platform (' + 'abcd'[q.key] + ')' : '') : 'No official key') + '</span></div><div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + optsHTML(q, undefined, false, false) + explainHTML(q) + '</article>';
+      h += '<article class="card"><div class="qmeta"><b>' + esc(q.id) + '</b>' + qTags(q) + '<span class="tag ' + (hasIcai(q) && q.key !== q.icai ? 'bad' : 'gold') + '">' + (q.void ? (q.src === 'mtp' ? 'Question adhura (void)' : 'No correct option (ICAI)') : hasIcai(q) ? (q.src === 'mtp' ? 'MTP key (' : 'ICAI key (') + 'abcd'[q.icai] + ')' + (q.key !== q.icai ? ' → platform (' + 'abcd'[q.key] + ')' : '') : 'No official key') + '</span></div><div class="qtext">' + esc(q.q) + '</div>' + tblHTML(q.tbl) + imgHTML(q) + optsHTML(q, undefined, false, false) + explainHTML(q) + '</article>';
     });
     return h + '</div>';
   }
@@ -2292,6 +2342,8 @@ function act(a, el){
     }
     case 'modal-yes': { var m = S.modal; S.modal = null; if (m && m.fn) m.fn(); if (S.view !== 'result') render(); break; }
     case 'modal-no': S.modal = null; render(); break;
+    case 'zoomimg': openLightbox(el.dataset.src, el.dataset.alt); break;
+    case 'imgtog': S.io = S.io || {}; S.io[el.dataset.id] = !S.io[el.dataset.id]; render(); break;
     case 'rvf': S.rvf = el.dataset.f; render(); break;
     case 'retry': {
       var ids3 = S.res.ev.per.filter(function(p){ return p.st !== 'ok'; }).map(function(p){ return p.id; });
