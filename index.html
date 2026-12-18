@@ -1184,6 +1184,42 @@ svg.ic.flip{transform:scaleX(-1)}
   .lg-card[data-ph=lift] .shk,.lg-card[data-ph=burst] .shk{transform:translateY(-15px)}
 }
 
+/* ---------- v21 notifications ---------- */
+.iconbtn.bell{position:relative;overflow:visible}
+.nb{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad-solid);color:#fff;font:700 11px/18px var(--font-ui);text-align:center;letter-spacing:0;box-shadow:0 0 0 2px var(--surface)}
+.nt-bg{position:fixed;inset:0;z-index:56;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;animation:fade var(--dur-2) ease both;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nt{width:100%;max-width:560px;max-height:min(84vh,720px);display:flex;flex-direction:column;background:var(--surface);border-radius:28px 28px 0 0;padding:var(--s2) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom,0px));animation:sheet-in var(--dur-3) var(--ease) both}
+.nt::before{content:"";flex:none;display:block;width:36px;height:5px;border-radius:3px;background:var(--line-2);margin:6px auto 10px}
+.nt-h{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 10px}
+.nt-h h3{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-transform:none}
+.nt-list{display:grid;gap:10px;overflow:auto;overscroll-behavior:contain;min-height:0;padding-bottom:2px}
+.nt-i{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;padding:14px;border-radius:18px;background:var(--surface-2);border:1px solid var(--line)}
+.nt-i[data-k=soon]{background:var(--gold-soft);border-color:var(--gold-line)}
+.nt-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-text)}
+.nt-i[data-k=soon] .nt-ic{background:var(--accent);color:#1D1D1F}
+.nt-i[data-k=info] .nt-ic{background:var(--surface-3);color:var(--ink-2)}
+.nt-b{min-width:0}
+.nt-t{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:var(--ink);font-size:16px;line-height:1.3}
+.nt-t b{font-weight:650;letter-spacing:-.01em}
+.nt-b p{margin:6px 0 0;color:var(--ink-2);font-size:14.5px;line-height:1.5}
+.nt-b p b{color:var(--ink);font-weight:600}
+.nt-m{margin-top:8px;font-size:12.5px;color:var(--ink-3);font-weight:500}
+.nt-go{margin-top:10px;gap:8px}
+.nt-empty{margin:18px 4px;color:var(--ink-3);text-align:center}
+@media (min-width:1024px){
+  .nt-bg{align-items:flex-start;justify-content:flex-end;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nt{width:430px;max-width:calc(100vw - 32px);margin:76px 28px 0 0;border-radius:22px;border:1px solid var(--line);box-shadow:var(--sh-3);padding:16px 16px 16px;animation:fade var(--dur-2) ease both}
+  .nt::before{display:none}
+}
+.nbar{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:var(--s4);text-align:left;border:0;border-radius:var(--r-lg);padding:12px 16px;background:var(--gold-soft);box-shadow:inset 0 0 0 1px var(--gold-line);color:var(--ink);cursor:pointer;font:inherit;transition:transform var(--dur-1)}
+.nbar:active{transform:scale(.99)}
+.nbar .nb-ic{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#1D1D1F}
+.nbar .nb-t{flex:1 1 auto;min-width:0}
+.nbar b{display:block;font-weight:650;font-size:15.5px;line-height:1.3;letter-spacing:-.01em}
+.nbar small{display:block;margin-top:1px;color:var(--ink-3);font-size:12.5px}
+.nbar>svg.ic{color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.nt,.nt-bg{animation:none}.nbar{transition:none}}
+
 </style>
 <div id="app"></div>
 <div id="modal-root"></div>
@@ -1721,7 +1757,10 @@ var ICON = {
   pw: '<rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 20.5h7M12 17v3.5"/><path d="m10.6 8.4 3.8 2.35-3.8 2.35Z"/>',
   doc: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.25"/>'
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.25"/>',
+  bell: '<path d="M6.2 16.8V11a5.8 5.8 0 0 1 11.6 0v5.8l1.6 2H4.6Z"/><path d="M10 21.3a2.2 2.2 0 0 0 4 0"/>',
+  x: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  chev: '<path d="M9.5 6l6 6-6 6"/>'
 };
 function ic(n, c){ return '<svg class="ic' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (ICON[n] || '') + '</svg>'; }
 function logo(k, c){
@@ -1793,6 +1832,7 @@ function topBar(){
   return '<header class="topbar"><div class="wrap topin"><button class="tb-brand" data-act="go" data-v="home" aria-label="MasterQA home">' + logo('T') + '<span class="wm">Master<i>QA</i></span></button>' +
     '<div class="pagetitle"><b>' + t[0] + '</b><span>' + t[1] + '</span></div><span class="sp"></span>' +
     (n >= 0 ? '<button class="pill-cd" data-act="go" data-v="home" aria-label="Time left to Paper 3">' + ic('clock', 'sm') + '<span class="lbl">Paper 3</span><b' + cdAttr(md.e, 'dh') + '>' + cdInitial(md.e, 'dh') + '</b></button>' : '') +
+    (function(){ var u = ntUnseen().length; return '<button class="iconbtn bell" data-act="nt" aria-label="Notifications' + (u ? ' (' + u + ' new)' : '') + '" title="Notifications">' + ic('bell') + (u ? '<span class="nb" aria-hidden="true">' + u + '</span>' : '') + '</button>'; })() +
     '<button class="iconbtn" data-act="themecycle" aria-label="Switch light / dark theme" title="Light / Dark">' + ic(isDark() ? 'sun' : 'moon') + '</button>' +
     '<button class="avatar" data-act="go" data-v="settings" aria-label="Settings">' + esc(nm) + '</button></div></header>';
 }
@@ -1835,6 +1875,7 @@ function viewHome(){
     '<div class="kpi stat"><span>Accuracy</span><b data-count="' + acc + '" data-suf="%">' + acc + '%</b></div>' +
     '<div class="kpi stat"><span>Tests given</span><b data-count="' + tests.length + '">' + tests.length + '</b></div>' +
     '<div class="kpi stat"><span>Best score</span><b data-count="' + best + '" data-suf="%">' + best + '%</b></div></div>';
+  h += noticeBar();
   h += recentHomeCard();
   h += pwHomeCard();
   h += '<div class="grid g3 caltop"><section class="card"><h2>Calendar</h2><div class="cals">' + calMonth(2026, 12) + calMonth(2027, 1) + '</div><div class="row hint" style="margin-top:8px"><span class="lg ex"></span> Paper day <span class="lg mine"></span> Paper 3 (QA) <span class="lg today"></span> Aaj</div></section>' + examCard() + planCard(P) + '</div>';
@@ -1899,7 +1940,45 @@ var TINFO = {
   pace: 'PACE Scanner (coaching book) ke chapter-wise sets — purane ICAI/CPT exam questions ka collection. Sirf wahi questions tests mein aate hain jo independently solve karke book key se match ho chuke hain (✔ Verified).',
   module: 'ICAI Study Material ke exercise sets (Ch 13–14) aur exam-pattern ke original practice sets. Har chapter ka <b>Hot-topic practice (original)</b> set Master Analysis ke HOT/WARM topics par bana hai — har answer Python se compute + dusre method se cross-check kiya gaya hai.'
 };
-var RECENT = [{ set: 'MTP Jan 2027 \u00b7 Series I', label: 'MTP Jan\u201927', sub: 'MTP Series I \u00b7 paper 7 Dec 2026', tab: 'mtp', pdf: 'papers/MTP_QA_Jan2027_Series1_Question.pdf', key: 'papers/MTP_QA_Jan2027_Series1_Answer_Key.pdf' }];
+var RECENT = [{ set: 'May 2026 \u00b7 PYQ', label: 'May 2026', sub: 'Paper 3 \u00b7 ICAI Suggested Answers', tab: 'pyq', all: 'All past papers', pdf: 'papers/PYQ_QA_May2026_Suggested_Answers.pdf' }, { set: 'MTP Jan 2027 \u00b7 Series I', label: 'MTP Jan\u201927', sub: 'MTP Series I \u00b7 paper 7 Dec 2026', tab: 'mtp', pdf: 'papers/MTP_QA_Jan2027_Series1_Question.pdf', key: 'papers/MTP_QA_Jan2027_Series1_Answer_Key.pdf' }];
+/* ---------- notifications (v21) ---------- */
+/* until = IST time after which a notice disappears by itself (so no stale promise stays on screen) */
+var NOTICES = [
+  { id: 'mtp2-18dec', kind: 'soon', when: 'Aaj \u00b7 shaam 6:00 baje', until: '2026-12-19T00:00:00+05:30', title: 'MTP Series II \u2014 aaj shaam 6 baje add ho jayega',
+    body: 'ICAI MTP Jan 2027 ka <b>Series II</b> aaj shaam 6 baje app mein add ho jayega. Add hote hi <b>Tests \u2192 MTPs</b> mein milega (answers independently check karke).',
+    go: [{ t: 'MTPs dekho', a: 'gotab', d: { v: 'setup', t: 'mtp' } }] },
+  { id: 'may26-18dec', kind: 'new', when: '18 Dec 2026', title: 'May 2026 paper ready',
+    body: 'ICAI ka <b>May 2026 (Paper 3)</b> paper \u2014 100 questions, har question ke saath paper ka photo aur solution. Saare 100 answers ICAI ki answer key se match kiye. Q41 aur Q69 ko ICAI ne &ldquo;no correct option&rdquo; bataya, isliye wo test se bahar hain.',
+    go: [{ t: 'Start test', a: 'settest', d: { name: 'May 2026 \u00b7 PYQ' }, pri: 1 }, { t: 'Open PDF', href: 'papers/PYQ_QA_May2026_Suggested_Answers.pdf' }] },
+  { id: 'mtp1-10dec', kind: 'info', when: '10 Dec 2026', title: 'MTP Jan\u201927 \u00b7 Series I add',
+    body: '100 MCQs, har answer independently calculate karke key se match kiya. Test mein <b>99 Q</b> aate hain (Q3 ka text PDF mein adhura hai) aur Q53 ki ICAI key galat hai \u2014 sahi answer score hota hai.',
+    go: [{ t: 'Start test', a: 'settest', d: { name: 'MTP Jan 2027 \u00b7 Series I' }, pri: 1 }] }
+];
+var NT_KEY = 'castat.ntseen';
+function ntActive(){ var now = Date.now(); return NOTICES.filter(function(n){ return !n.until || now < Date.parse(n.until); }); }
+function ntSeen(){ try { var a = JSON.parse(LS.get(NT_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+function ntUnseen(){ var s = ntSeen(); return ntActive().filter(function(n){ return s.indexOf(n.id) < 0; }); }
+function ntMarkSeen(){ var s = ntSeen(); ntActive().forEach(function(n){ if (s.indexOf(n.id) < 0) s.push(n.id); }); LS.set(NT_KEY, JSON.stringify(s)); }
+function ntBtns(n){
+  if (!n.go || !n.go.length) return '';
+  return '<div class="row nt-go">' + n.go.map(function(g){
+    if (g.href) return '<a class="btn sm" href="' + esc(g.href) + '" target="_blank" rel="noopener">' + esc(g.t) + '</a>';
+    var d = ''; Object.keys(g.d || {}).forEach(function(k){ d += ' data-' + k + '="' + esc(g.d[k]) + '"'; });
+    return '<button class="btn sm' + (g.pri ? ' pri' : '') + '" data-act="ntgo" data-do="' + esc(g.a) + '"' + d + '>' + esc(g.t) + '</button>';
+  }).join('') + '</div>';
+}
+function ntHTML(){
+  var list = ntActive(), fresh = S.ntNew || [];
+  var items = list.length ? list.map(function(n){
+    return '<article class="nt-i" data-k="' + n.kind + '"><span class="nt-ic">' + ic(n.kind === 'soon' ? 'clock' : n.kind === 'new' ? 'bell' : 'doc') + '</span><div class="nt-b"><div class="nt-t"><b>' + esc(n.title) + '</b>' + (fresh.indexOf(n.id) >= 0 ? ' <span class="tag">New</span>' : '') + '</div><p>' + n.body + '</p><div class="nt-m">' + esc(n.when) + '</div>' + ntBtns(n) + '</div></article>';
+  }).join('') : '<p class="nt-empty">Abhi koi notification nahi hai.</p>';
+  return '<div class="nt-bg" data-act="nt-x"><div class="nt" role="dialog" aria-modal="true" aria-label="Notifications" data-stop="1"><div class="nt-h"><h3>Notifications</h3><button class="iconbtn" data-act="nt-x" aria-label="Close notifications">' + ic('x') + '</button></div><div class="nt-list">' + items + '</div></div></div>';
+}
+function noticeBar(){
+  var n = ntActive().filter(function(x){ return x.kind === 'soon'; })[0];
+  if (!n) return '';
+  return '<button class="nbar" data-act="nt" aria-label="Notification kholo"><span class="nb-ic">' + ic('bell') + '</span><span class="nb-t"><b>' + esc(n.title) + '</b><small>' + esc(n.when) + ' \u00b7 sab notifications dekho</small></span>' + ic('chev', 'sm') + '</button>';
+}
 function isRecent(name){ return RECENT.some(function(r){ return r.set === name; }); }
 function bestPct(name){
   var b = -1;
@@ -2138,7 +2217,7 @@ function recentHomeCard(){
     if (!qs.length) return;
     var live = qs.filter(function(q){ return !q.void; }), b = bestPct(r.set);
     h += '<section class="card pwbar recent"><div class="pw-t"><span class="kick">Recent \u00b7 new</span><b>' + esc(r.label) + ' \u2014 ' + esc(r.sub) + '</b><span class="hint">' + qs.length + ' questions \u00b7 ' + live.length + ' in test \u00b7 sab answers re-verified \u00b7 ' + (b >= 0 ? 'Best ' + b + '%' : 'Not attempted') + '</span></div>' +
-      '<div class="row"><button class="btn pri" data-act="settest" data-name="' + esc(r.set) + '">' + ic('play', 'sm') + ' Start test</button><button class="btn" data-act="gotab" data-v="setup" data-t="' + r.tab + '">All MTPs</button><a class="btn" href="' + esc(r.pdf) + '" target="_blank" rel="noopener">Open PDF</a></div></section>';
+      '<div class="row"><button class="btn pri" data-act="settest" data-name="' + esc(r.set) + '">' + ic('play', 'sm') + ' Start test</button><button class="btn" data-act="gotab" data-v="setup" data-t="' + r.tab + '">' + (r.all || 'All MTPs') + '</button><a class="btn" href="' + esc(r.pdf) + '" target="_blank" rel="noopener">Open PDF</a></div></section>';
   });
   return h;
 }
@@ -2497,6 +2576,9 @@ function render(){
   if (S.modal){
     m.innerHTML = '<div class="modal-bg" data-act="modal-no"><div class="modal" role="dialog" aria-modal="true" aria-label="' + esc(S.modal.title) + '" data-stop="1"><h3>' + esc(S.modal.title) + '</h3><div>' + S.modal.body + '</div><div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="modal-no">' + esc(S.modal.no || 'Cancel') + '</button><button class="btn ' + (S.modal.danger ? 'danger' : 'pri') + '" data-act="modal-yes">' + esc(S.modal.yes || 'OK') + '</button></div></div></div>';
     var b = $('[data-act="modal-no"].btn', m); if (b) b.focus();
+  } else if (S.nt && !(S.view === 'test' && S.test)){
+    m.innerHTML = ntHTML();
+    var nb = $('.nt .iconbtn', m); if (nb) nb.focus({ preventScroll: true });
   } else if (S.sheet && !(S.view === 'test' && S.test)){
     m.innerHTML = sheetHTML();
   } else m.innerHTML = '';
@@ -2521,8 +2603,12 @@ function setPath(path, val){
 function act(a, el){
   if (areaAct(a, el)) return;
   var t = S.test;
+  if (a === 'go' || a === 'gotab' || a === 'pwlec') S.nt = false;
   switch (a){
     case 'reload': boot(); break;
+    case 'nt': S.ntNew = ntUnseen().map(function(n){ return n.id; }); ntMarkSeen(); S.nt = true; S.sheet = false; render(); break;
+    case 'nt-x': S.nt = false; render(); break;
+    case 'ntgo': S.nt = false; act(el.dataset['do'], el); break;
     case 'go':
       if (S.view === 'test' && S.test) return;
       S.view = el.dataset.v; S.modal = null; S.sheet = false; if (S.view === 'practice') S.chap = null; if (S.view === 'pw') S.pwl = null; render(); window.scrollTo(0, 0); break;
@@ -2642,7 +2728,7 @@ function act(a, el){
 document.addEventListener('click', function(e){
   var el = e.target.closest('[data-act]');
   if (!el) return;
-  if ((el.classList.contains('modal-bg') || el.classList.contains('sheet-bg')) && e.target.closest('[data-stop]')) return;
+  if ((el.classList.contains('modal-bg') || el.classList.contains('sheet-bg') || el.classList.contains('nt-bg')) && e.target.closest('[data-stop]')) return;
   act(el.dataset.act, el);
 });
 document.addEventListener('change', function(e){
@@ -2671,6 +2757,7 @@ document.addEventListener('input', function(e){
 document.addEventListener('keydown', function(e){
   if (areaKey(e)) return;
   if (S.modal && e.key === 'Escape'){ S.modal = null; render(); return; }
+  if (S.nt && e.key === 'Escape'){ S.nt = false; render(); return; }
   if (S.sheet && e.key === 'Escape'){ S.sheet = false; render(); return; }
   if (S.pal && e.key === 'Escape'){ S.pal = false; render(); return; }
   if (S.view !== 'test' || !S.test || S.modal) return;
