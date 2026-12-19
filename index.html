@@ -1092,7 +1092,7 @@ svg.ic.flip{transform:scaleX(-1)}
 :root[data-theme="dark"] .bx.bad .bxr{fill:#43192A;stroke:#B94E68}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bx.bad .bxr{fill:#43192A;stroke:#B94E68}}
 .dsh{stroke:var(--lg-dash);stroke-width:1.2;stroke-dasharray:2 3.6;stroke-linecap:round}
-.beam,.sg,.sp{opacity:0;transform-box:fill-box}
+.beam,.sg,.lgsp{opacity:0;transform-box:fill-box}
 .beam{transform-origin:50% 0}
 .sg{transform-origin:center}
 .key{filter:drop-shadow(0 3px 2.5px rgba(80,50,0,.3))}
@@ -3220,7 +3220,7 @@ function lgSvg(){
   for (i = 0; i < 6; i++){
     c = LG_EX[i];
     s += '<g class="spk" transform="translate(' + c + ',' + LG_KT + ')"><circle class="sg" r="20" fill="url(#lgSpark)"/>';
-    for (var k = 0; k < 6; k++) s += '<circle class="sp" r="1.5" fill="#ffe08a"/>';
+    for (var k = 0; k < 6; k++) s += '<circle class="lgsp" r="1.5" fill="#ffe08a"/>';
     s += '</g>';
   }
   for (i = 0; i < 6; i++){
@@ -3325,7 +3325,7 @@ function lgFire(i){
   e.beam[i].animate([{ transform: 'scaleY(0)', opacity: 1 }, { transform: 'scaleY(1)', opacity: 1, offset: .42 }, { transform: 'scaleY(1)', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.3,.6,.3,1)' });
   var g = e.spk[i];
   g.querySelector('.sg').animate([{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: .35 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 540, delay: 190, easing: 'ease-out', fill: 'backwards' });
-  Array.prototype.forEach.call(g.querySelectorAll('.sp'), function(pt){
+  Array.prototype.forEach.call(g.querySelectorAll('.lgsp'), function(pt){
     var a = -Math.PI * (0.12 + 0.76 * Math.random()), v = 12 + Math.random() * 18, dx = Math.cos(a) * v, dy = Math.sin(a) * v;
     pt.animate([{ transform: 'translate(0px,0px)', opacity: 0 }, { transform: 'translate(0px,0px)', opacity: 1, offset: .05 }, { transform: 'translate(' + dx + 'px,' + dy + 'px)', opacity: 1, offset: .6 }, { transform: 'translate(' + dx * 1.15 + 'px,' + (dy + 10) + 'px)', opacity: 0 }], { duration: 640, delay: 190, easing: 'ease-out', fill: 'backwards' });
   });
