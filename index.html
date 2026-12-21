@@ -1552,10 +1552,24 @@ function setTest(name, instant){
 }
 
 /* ---------- html builders ---------- */
+/* Image packs: when a build can't ship every PNG as its own file, some question photos come as one JSON pack
+   (path -> data URI). IMGPACKS is empty in the normal/PWA build, so imgSrc() just returns the file path there. */
+var IMGPACKS = [], IMGPK = null, IMGPK_PEND = false;
+function imgSrc(p){ return (IMGPK && IMGPK[p]) ? IMGPK[p] : p; }
+function loadPacks(){
+  if (!IMGPACKS.length) return;
+  IMGPK_PEND = true;
+  Promise.all(IMGPACKS.map(function(u){ return fetch(u).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; }); })).then(function(a){
+    IMGPK = {}; a.forEach(function(o){ for (var k in o) IMGPK[k] = o[k]; }); IMGPK_PEND = false;
+    var im = document.querySelectorAll('img[data-pk]');
+    for (var i = 0; i < im.length; i++){ var p = im[i].getAttribute('data-pk'); if (IMGPK[p] && !im[i].getAttribute('src')) im[i].setAttribute('src', IMGPK[p]); }
+  });
+}
 function imgHTML(q){
   if (!q.img) return '';
   var alt = 'Original question' + (q.n ? ' ' + q.n : '') + ' from the PDF (photo)';
-  var im = '<img src="' + esc(q.img) + '" alt="' + esc(alt) + '" loading="lazy" decoding="async" data-act="zoomimg" data-src="' + esc(q.img) + '" data-alt="' + esc(alt) + '">';
+  var src = (IMGPK_PEND && !IMGPK) ? '' : imgSrc(q.img);
+  var im = '<img ' + (src ? 'src="' + esc(src) + '" ' : '') + 'alt="' + esc(alt) + '" loading="lazy" decoding="async" data-act="zoomimg" data-src="' + esc(q.img) + '" data-pk="' + esc(q.img) + '" data-alt="' + esc(alt) + '">';
   var open = q.imgopen || (S.io && S.io[q.id]);
   if (!open) return '<div class="qimg-t"><button class="btn sm ghost" data-act="imgtog" data-id="' + esc(q.id) + '">' + ic('doc', 'sm') + ' PDF se original question dekho</button></div>';
   return '<figure class="qimg"><figcaption><span>PDF se original question' + (q.imgopen ? '' : '') + '</span><span class="qimg-h">tap = bada' + (q.imgopen ? '' : ' · <button class="lnk" data-act="imgtog" data-id="' + esc(q.id) + '">hide</button>') + '</span></figcaption>' + im + '</figure>';
@@ -1934,16 +1948,19 @@ var EXPECT = {
 };
 var TTABS = [['pyq', 'Past papers'], ['rtp', 'RTPs'], ['mtp', 'MTPs'], ['pace', 'PACE Scanner'], ['module', 'Module & practice sets'], ['custom', 'Custom mock']];
 var TINFO = {
-  pyq: 'ICAI ke actual question papers — 100 questions, 2 ghante, −¼ negative marking. ICAI ne jo questions &ldquo;no correct option&rdquo; declare kiye wo tests se bahar rakhe gaye hain. <b>Recent:</b> Jan 2026 aur May 2026 add ho gaye (har question ke saath PDF ka photo).',
+  pyq: 'ICAI ke actual question papers — 100 questions, 2 ghante, −¼ negative marking. ICAI ne jo questions &ldquo;no correct option&rdquo; declare kiye wo tests se bahar rakhe gaye hain. <b>Recent:</b> Sep 2026, Jan 2026 aur May 2026 add ho gaye (har question ke saath PDF ka photo).',
   rtp: 'ICAI Revision Test Papers — 30 MCQs har paper mein. Naye RTPs seedhe exam-pattern ke sabse kareeb hote hain.',
   mtp: '<b>Recent: MTP Jan&rsquo;27</b> &mdash; <b>Series II</b> (paper 18 Dec 2026) add ho gaya: 100 MCQs, har question ke saath PDF ka photo. ICAI ki answer key abhi nahi aayi, isliye answers maine khud solve karke Python se verify kiye hain &mdash; key aate hi match karunga. <b>Series I</b> (paper 7 Dec 2026): 100 MCQs, answers key se match; test mein <b>99 Q</b> aate hain (Q3 ka text PDF mein adhura hai) aur Q53 ki key galat hai &mdash; sahi answer score hota hai.',
   pace: 'PACE Scanner (coaching book) ke chapter-wise sets — purane ICAI/CPT exam questions ka collection. Sirf wahi questions tests mein aate hain jo independently solve karke book key se match ho chuke hain (✔ Verified).',
   module: 'ICAI Study Material ke exercise sets (Ch 13–14) aur exam-pattern ke original practice sets. Har chapter ka <b>Hot-topic practice (original)</b> set Master Analysis ke HOT/WARM topics par bana hai — har answer Python se compute + dusre method se cross-check kiya gaya hai.'
 };
-var RECENT = [{ set: 'Jan 2026 \u00b7 PYQ', label: 'Jan 2026', sub: 'Paper 3 \u00b7 ICAI Suggested Answers', tab: 'pyq', all: 'All past papers', pdf: 'papers/PYQ_QA_Jan2026.pdf' }, { set: 'MTP Jan 2027 \u00b7 Series II', label: 'MTP Jan\u201927', sub: 'MTP Series II \u00b7 paper 18 Dec 2026', tab: 'mtp', pdf: 'papers/MTP_QA_Jan2027_Series2_Question.pdf', note: 'answers khud solve + Python se verify (ICAI key abhi nahi aayi)' }, { set: 'May 2026 \u00b7 PYQ', label: 'May 2026', sub: 'Paper 3 \u00b7 ICAI Suggested Answers', tab: 'pyq', all: 'All past papers', pdf: 'papers/PYQ_QA_May2026_Suggested_Answers.pdf' }];
+var RECENT = [{ set: 'Sep 2026 \u00b7 PYQ', label: 'Sep 2026', sub: 'Paper 3 \u00b7 ICAI Suggested Answers', tab: 'pyq', all: 'All past papers', pdf: 'papers/PYQ_QA_Sep2026_Suggested_Answers.pdf' }, { set: 'Jan 2026 \u00b7 PYQ', label: 'Jan 2026', sub: 'Paper 3 \u00b7 ICAI Suggested Answers', tab: 'pyq', all: 'All past papers', pdf: 'papers/PYQ_QA_Jan2026.pdf' }, { set: 'MTP Jan 2027 \u00b7 Series II', label: 'MTP Jan\u201927', sub: 'MTP Series II \u00b7 paper 18 Dec 2026', tab: 'mtp', pdf: 'papers/MTP_QA_Jan2027_Series2_Question.pdf', note: 'answers khud solve + Python se verify (ICAI key abhi nahi aayi)' }, { set: 'May 2026 \u00b7 PYQ', label: 'May 2026', sub: 'Paper 3 \u00b7 ICAI Suggested Answers', tab: 'pyq', all: 'All past papers', pdf: 'papers/PYQ_QA_May2026_Suggested_Answers.pdf' }];
 /* ---------- notifications (v21) ---------- */
 /* until = IST time after which a notice disappears by itself (so no stale promise stays on screen) */
 var NOTICES = [
+  { id: 'sep26-21dec', kind: 'new', when: '21 Dec 2026', title: 'Sep 2026 paper ready',
+    body: 'ICAI Foundation <b>Sep 2026</b> ka Paper 3 \u2014 100 MCQs, har question ke saath paper ka photo aur Hinglish solution. Saare 100 answers khud solve karke ICAI ki Suggested Answers key se match kiye. Q10, Q19 aur Q35 ko ICAI ne &ldquo;no correct option&rdquo; bataya (test se bahar); Q25 mein ICAI ne (A) aur (D) dono sahi maane. ICAI ke PDF mein Q48, Q52, Q58, Q60 aur Q100 mein chhapai ki galti thi \u2014 un questions ka photo asli exam booklet se liya hai, notes mein likha hai.',
+    go: [{ t: 'Start test', a: 'settest', d: { name: 'Sep 2026 \u00b7 PYQ' }, pri: 1 }, { t: 'Open PDF', href: 'papers/PYQ_QA_Sep2026_Suggested_Answers.pdf' }] },
   { id: 'jan26-20dec', kind: 'new', when: '20 Dec 2026', title: 'Jan 2026 paper ready',
     body: 'ICAI Foundation <b>Jan 2026</b> ka Paper 3 \u2014 100 MCQs, har question ke saath PDF ka photo aur Hinglish solution. Saare answers khud solve karke ICAI key se match kiye; Q48 mein ICAI ne (B) aur (D) dono sahi maane. Q84 (Neyman) aur Q88 (QD coefficient) par ICAI ki wording follow ki hai \u2014 notes mein likha hai.',
     go: [{ t: 'Start test', a: 'settest', d: { name: 'Jan 2026 \u00b7 PYQ' }, pri: 1 }, { t: 'Open PDF', href: 'papers/PYQ_QA_Jan2026.pdf' }] },
@@ -2491,7 +2508,8 @@ function viewPattern(){
 var LIB_TABS = [['pyq', 'Past papers'], ['rtp', 'RTPs'], ['mtp', 'MTPs'], ['study', 'Study material & notes'], ['be', 'Business Economics']];
 var LIB = {
   pyq: ['ICAI ke actual question papers (Paper 3 · QA). Jahan platform par test ready hai wahan “Take test” dikhega.', [
-    ['Sep 2026', 'Question paper (scanned) — ICAI key is file mein nahi', 'papers/PYQ_QA_Sep2026_Question_Paper.pdf', 'Sep 2026 · PYQ'],
+    ['Sep 2026', 'Question paper + ICAI answer key', 'papers/PYQ_QA_Sep2026_Suggested_Answers.pdf', 'Sep 2026 · PYQ'],
+    ['Sep 2026 (original)', 'Asli exam booklet (scanned) — questions ke photo yahin se', 'papers/PYQ_QA_Sep2026_Question_Paper.pdf'],
     ['May 2026', 'Question paper + ICAI answer key', 'papers/PYQ_QA_May2026_Suggested_Answers.pdf', 'May 2026 · PYQ'],
     ['Jan 2026', 'Question paper + ICAI answer key', 'papers/PYQ_QA_Jan2026.pdf', 'Jan 2026 · PYQ'],
     ['Sep 2025', 'Question paper + ICAI answer key', 'papers/PYQ_QA_Sep2025.pdf', 'Sep 2025 · PYQ'],
@@ -2673,7 +2691,7 @@ function act(a, el){
     }
     case 'modal-yes': { var m = S.modal; S.modal = null; if (m && m.fn) m.fn(); if (S.view !== 'result') render(); break; }
     case 'modal-no': S.modal = null; render(); break;
-    case 'zoomimg': openLightbox(el.dataset.src, el.dataset.alt); break;
+    case 'zoomimg': openLightbox(imgSrc(el.dataset.src), el.dataset.alt); break;
     case 'imgtog': S.io = S.io || {}; S.io[el.dataset.id] = !S.io[el.dataset.id]; render(); break;
     case 'rvf': S.rvf = el.dataset.f; render(); break;
     case 'retry': {
@@ -3562,6 +3580,7 @@ function boot(){
   var th = LS.get('castat.theme');
   if (th === 'light' || th === 'dark') document.documentElement.setAttribute('data-theme', th);
   $('#app').innerHTML = '<div class="splash" role="status">' + logo('B') + '<b>MasterQA</b><span class="muted">Questions load ho rahe hain…</span><div class="ld"><i></i></div></div>';
+  loadPacks();
   fetch('bank.json').then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(txt){
     var arr = txt.trim().split('\n').map(function(l){ return l.trim().replace(/,$/, ''); }).filter(function(l){ return l && l !== '[' && l !== ']'; }).map(function(l){ return JSON.parse(l); });
     if (!arr.length) throw new Error('empty');
