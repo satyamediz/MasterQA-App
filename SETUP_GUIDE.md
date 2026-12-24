@@ -17,10 +17,10 @@ Flow: App -> Cloudflare Worker (keys yahan) -> Groq (pehle, fast) -> Gemini -> O
    - Optional Text: `AI_ORDER` (jaise `gemini,groq`), `GROQ_MODEL`, `GEMINI_MODEL`, `OPENAI_MODEL`, `DAILY_LIMIT` (+ KV binding `RL`)
 6. Test: Worker link kholo -> `"providers"` dikhe. Phir link ke end mein `/?test=1` -> har provider `"ok":true`.
 7. `ai-config.js` mein `endpoint: "https://masterqa-ai.NAAM.workers.dev"` likho, commit karo.
-8. Installed app band karke 2 baar kholo. Home par "Guru AI" card dikhna chahiye.
+8. Installed app band karke 2 baar kholo. Home par "S-ASTRA" card dikhna chahiye.
 
 ## Dikkat aaye to
-- AI card nahi dikh raha: endpoint khali/galat, ya app purani cache mein hai (band karke dobara kholo).
+- AI (S-ASTRA) card nahi dikh raha: endpoint khali/galat, ya app purani cache mein hai (band karke dobara kholo).
 - "API key kaam nahi kar rahi": `/?test=1` dekho, us provider ki key dobara paste karo.
 - "busy (limit)": thodi der ruko, ya doosre provider ki key bhi daalo.
 - Model error: us provider ka `*_MODEL` variable do (dashboard ke model list se naam).
