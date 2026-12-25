@@ -5,4 +5,4 @@
  * Groq / Gemini / OpenAI ki API keys yahan KABHI mat likhna.
  * Wo sirf Cloudflare Worker mein "Secret" ke roop mein rehti hain (steps: SETUP_GUIDE.md).
  */
-window.MQA_AI = { endpoint: "" };
+window.MQA_AI = { endpoint: "https://masterqa-ai.ediyamvision.workers.dev/" };
