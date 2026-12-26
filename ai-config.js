@@ -1,8 +1,8 @@
-/* MasterQA - AI setting (sirf yahi file badalni hai)
+/* MasterQA - AI setting (OPTIONAL - zyadatar logon ko ise chhoona hi nahi hai)
  *
- * endpoint: apne Cloudflare Worker ka URL, jaise  "https://masterqa-ai.TUMHARA-NAAM.workers.dev"
- *           Khali ("") rakhoge to app mein AI ke buttons dikhenge hi nahi (baaki sab normal chalega).
+ * Sabse aasaan: app ke andar  S-ASTRA -> "AI setup karo"  mein apni key paste karo (SETUP_GUIDE.md, Tareeka 1).
+ * Agar sab students ke liye bina key ka AI chahiye to apna Cloudflare Worker banao (Tareeka 2) aur uska URL yahan likho:
+ *   endpoint: "https://masterqa-ai.TUMHARA-NAAM.workers.dev"
  * Groq / Gemini / OpenAI ki API keys yahan KABHI mat likhna.
- * Wo sirf Cloudflare Worker mein "Secret" ke roop mein rehti hain (steps: SETUP_GUIDE.md).
  */
 window.MQA_AI = { endpoint: "https://masterqa-ai.ediyamvision.workers.dev/" };

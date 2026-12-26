@@ -1,27 +1,34 @@
-# MasterQA AI - Setup Guide (Groq + Gemini + OpenAI)
+# S-ASTRA (MasterQA AI) - Setup
 
-Poori guide (Hinglish, step-by-step) Claude ke "MasterQA AI setup guide" document mein hai. Ye uska chhota roop hai.
+Do tareeke hain. **Tareeka 1 sabse aasaan hai (2 minute, koi server nahi).**
 
-**Rule:** API keys sirf Cloudflare Worker ke *Secret* mein. App, GitHub, `ai-config.js` ya chat mein kabhi nahi.
+## Tareeka 1: Apni key daalo (seedha, recommended)
+1. Gemini key lo (free): https://aistudio.google.com/apikey -> "Create API key" -> copy.
+   (Optional: Groq key https://console.groq.com/keys, OpenAI key https://platform.openai.com/api-keys)
+2. App kholo -> **S-ASTRA** (Home ka card / side menu) -> **"AI setup karo"**
+   (ya Settings -> S-ASTRA (AI) -> "AI setup karo").
+3. Key paste karo -> **Save & test**. Hara tick + model ka naam dikhe = AI chalu.
+4. Bas. Ab har question ke neeche **"S-ASTRA se samjhao"**, S-ASTRA chat, **Meri weakness** aur **Aaj ka plan** kaam karenge.
 
-Flow: App -> Cloudflare Worker (keys yahan) -> Groq (pehle, fast) -> Gemini -> OpenAI. Jis provider ki key daali sirf wahi use hota hai.
+- Key sirf *isi phone/browser* mein save hoti hai. App ki files, GitHub ya kisi server par kabhi nahi jaati.
+- Har phone/browser par ek baar key daalni padti hai. Doosre students ko apni key daalni hogi (ya tumhara Worker, neeche).
+- Kai keys daalo to ek fail hone par doosri apne aap chalti hai (Groq -> Gemini -> OpenAI).
+- Keys hatane ke liye: setup sheet -> "hatao" ya "Sab keys hatao".
 
-## Steps
-1. Keys ready: Groq (console.groq.com), Gemini (aistudio.google.com/apikey), OpenAI (platform.openai.com/api-keys, optional).
-2. dash.cloudflare.com par free account.
-3. Workers & Pages -> Create -> Create Worker -> naam `masterqa-ai` -> Deploy -> Edit code.
-4. `worker/worker.js` ka poora code paste karo -> Deploy.
-5. Settings -> Variables and Secrets:
-   - Secret `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY` (jo jo ho)
-   - Text `ALLOWED_ORIGINS` = `https://satyamediz.github.io`
-   - Optional Text: `AI_ORDER` (jaise `gemini,groq`), `GROQ_MODEL`, `GEMINI_MODEL`, `OPENAI_MODEL`, `DAILY_LIMIT` (+ KV binding `RL`)
-6. Test: Worker link kholo -> `"providers"` dikhe. Phir link ke end mein `/?test=1` -> har provider `"ok":true`.
-7. `ai-config.js` mein `endpoint: "https://masterqa-ai.NAAM.workers.dev"` likho, commit karo.
-8. Installed app band karke 2 baar kholo. Home par "S-ASTRA" card dikhna chahiye.
+## Tareeka 2 (optional): Cloudflare Worker - sab students ke liye bina key ke
+Isme keys Cloudflare ke Secret mein rehti hain aur app Worker ko call karta hai.
+1. dash.cloudflare.com par free account -> Workers & Pages -> Create -> Create Worker -> naam `masterqa-ai` -> Deploy -> Edit code.
+2. `worker/worker.js` ka poora code paste karo -> Deploy.
+3. Settings -> Variables and Secrets: Secret `GROQ_API_KEY` / `GEMINI_API_KEY` / `OPENAI_API_KEY` (jo jo ho), Text `ALLOWED_ORIGINS` = `https://satyamediz.github.io`.
+   Optional Text: `AI_ORDER`, `GROQ_MODEL`, `GEMINI_MODEL`, `OPENAI_MODEL`, `DAILY_LIMIT` (+ KV binding `RL`).
+4. Test: Worker link ke end mein `/?test=1` -> har provider `"ok":true`.
+5. `ai-config.js` mein `endpoint: "https://masterqa-ai.NAAM.workers.dev"` likho, commit karo.
+Worker set hone par jis phone par apni key nahi hai wahan Worker use hota hai.
 
 ## Dikkat aaye to
-- AI (S-ASTRA) card nahi dikh raha: endpoint khali/galat, ya app purani cache mein hai (band karke dobara kholo).
-- "API key kaam nahi kar rahi": `/?test=1` dekho, us provider ki key dobara paste karo.
-- "busy (limit)": thodi der ruko, ya doosre provider ki key bhi daalo.
-- Model error: us provider ka `*_MODEL` variable do (dashboard ke model list se naam).
-- "Ye website allowed nahi hai": `ALLOWED_ORIGINS` sahi likho (end mein `/` nahi, `/MasterQA-App` nahi).
+- "AI abhi setup nahi hai": setup sheet kholke key daalo.
+- Test mein "key galat hai (401/403)": key dobara copy karo, sahi provider ke box mein paste karo.
+- "limit (429)": free limit lagi hai, thodi der baad chalega (ya doosri key bhi daalo).
+- Groq/OpenAI par "connect nahi hua": internet theek ho to Gemini key use karo (browser kuch providers ko block kar sakta hai).
+- App purana dikh raha hai: installed app band karke 2 baar kholo (update aata hai).
+- Free plan par AI company questions ko apna product behtar karne ke liye use kar sakti hai - isliye personal jaankari kabhi mat likhna.
